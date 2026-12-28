@@ -1,0 +1,29 @@
+{
+  "name": "porter-meta-ads",
+  "description": "Official Porter Metrics plugins for Claude — marketing data, reports and campaign management across 25+ ad and analytics platforms.",
+  "owner": {
+    "name": "Porter Metrics Inc",
+    "url": "https://portermetrics.com"
+  },
+  "plugins": [
+    {
+      "name": "porter-meta-ads",
+      "displayName": "Meta Ads by Porter Metrics",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Compare Meta Ads performance across Facebook and Instagram. Review spend, purchases and ROAS by placement to decide where to investigate a budget change.",
+      "category": "marketing",
+      "tags": [
+        "meta-ads",
+        "facebook-ads",
+        "campaign-performance",
+        "roas",
+        "instagram-ads",
+        "advertising"
+      ],
+      "homepage": "https://mcp.portermetrics.com/install",
+      "repository": "https://github.com/portermetrics/claude-porter-meta-ads-plugin",
+      "license": "LicenseRef-Proprietary"
+    }
+  ]
+}
