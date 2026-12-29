@@ -18,7 +18,8 @@ Know which Meta ads earn their budget on Facebook and on Instagram. Ask Claude t
 
 - **Commands:** `connect`, `performance`, `audit`, `creative-fatigue`, `new-campaign`, `fix-error`, `report` and `export`.
 - **Skills:** reporting, account audit, campaign building, editing, audiences, special ad categories, error fixing, and Porter setup with blends, exports and reports.
-- **Agents:** an analyst, a campaign planner and a change reviewer. None of the three changes your ad account.
+- **From Porter's skill gallery:** `ad-creative-test-plan`, `meta-ad-library-scraper`, `meta-ads-dashboard`, `meta-ads-utm-builder`, `meta-ads-video-script-writer`.
+- **Agents:** an analyst, a campaign planner and a change reviewer. The analyst changes something only after you approve that exact change; the others never do.
 
 ## What it can do in your account
 
@@ -38,7 +39,7 @@ Claude asks before launching ads or deleting anything. You can keep approval on 
 
 ## Data
 
-Your questions about ads go to Porter's server, and Porter queries Meta to answer them. The plugin runs no code on your computer and has no hooks. See the [privacy policy](https://portermetrics.com/en/privacy-policy/) and the [terms](https://portermetrics.com/en/tos/).
+Your questions about ads go to Porter's server, and Porter queries Meta to answer them. The plugin installs no programs on your computer and has no hooks. To upload a file, Claude runs one short upload step that sends it to Porter or its file storage, and only for a file you choose. See the [privacy policy](https://portermetrics.com/en/privacy-policy/) and the [terms](https://portermetrics.com/en/tos/).
 
 ## Get started
 

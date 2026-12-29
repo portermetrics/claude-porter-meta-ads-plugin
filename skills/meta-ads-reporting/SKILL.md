@@ -48,3 +48,9 @@ Ratios of a group come from its totals: CTR = clicks / impressions, CPC = spend 
 - `references/attribution-windows.md`: Every Meta conversion metric (purchases, leads, pixel events, conversion values, ROAS) has one field per attribution window
 - `references/fields-and-formats.md`: Translating what a user asks for into facebook-ads field names when the mapping is not obvious ('by city' has no city breakdown, 'by state' is region, 'Reels vs Feed' is
 - `references/examples.md`: Ready-to-adapt query_data calls for the common Meta Ads asks
+
+## Checklist
+
+- **Before:** Ask for the account, objective, conversion event and reporting dates if unclear. Use complete days in the account time zone. Fetch spend, impressions, link clicks, selected results and attributed purchase value at one requested level. Fetch reach separately at the report level.
+- **During:** Calculate link CTR as link clicks / impressions, CPC as spend / link clicks, CPM as 1000 × spend / impressions and cost per result as spend / results. Use totals for ratios. Never sum reach across rows.
+- **Answer:** Return a totals row and a table sorted by spend, with dates, currency, attribution setting and missing fields. For a live interactive report use meta-ads-dashboard.

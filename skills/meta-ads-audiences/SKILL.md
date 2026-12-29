@@ -13,3 +13,9 @@ description: Create and use Facebook custom audiences and lookalikes - customer 
 - Replacing or deleting an audience cannot be undone, and lookalikes built from it are lost.
 
 - `references/lookalikes.md`: Create a lookalike / similar audience on Meta from a custom audience or customer list — 'crear un público similar', 'lookalike 1% of my customers', 'audiencia parecida a
+
+## Checklist
+
+- **Before:** Identify market, goal, exclusions, source audience and ad set. Check special category restrictions. Inspect supported audience types and eligible sources. For lookalikes confirm the seed, country and size. Never request raw customer lists in chat.
+- **During:** Compare existing audience definitions and available reach estimates. Distinguish suggestions from strict targeting controls. Show inclusions, exclusions, geography and any expansion settings. If a requested control is unavailable, explain the gap.
+- **Answer:** Return a targeting plan. With approval create or edit supported audiences and verify their IDs and status. Ask separately before attaching a new audience to live delivery.

@@ -31,7 +31,7 @@ the preview applies every verified Meta rule and does those reads in the same ca
    - `created` → report `ids`. Campaign PAUSED, ad sets and ads ACTIVE (no delivery). `readback` is
      Meta's own read of the new campaign with its ad sets and ads: that IS the verification — no
      `object_read` / `*_list` afterwards.
-   - `partial` → call `campaign_create` again with the same input once the user has approved it: finished steps replay
+   - `partial` → call `create_campaign` again with the same input once the user has approved it: finished steps replay
      with the same ids, nothing is duplicated. Resume within 24 h.
    - `failed` → tell the user which step Meta rejected (`meta_code` / `meta_subcode`,
      `error-codes` in the meta-ads-troubleshooting skill) and what already exists. To fix: keep the `build_id`, change the

@@ -9,7 +9,7 @@ Four steps: account, plan, approval, creation.
 
 1. **Account.** `list_accounts(query="<name>")`.
 2. **Plan.** Call `preview_campaign` with the whole campaign as one structure. It writes nothing and looks up cities, interests, the Page, the pixel and forms by itself, so no other lookup is needed.
-3. **Approval.** `ok`: write the plan in your reply (account, objective, budget, audience, placements, ad text and warnings, from `summary_for_user`) and ask for one yes. The user does not see tool results, so a reply that only says the plan is ready shows nothing. `needs_user`: ask only what `problems` lists. `blocked`: apply each `fix`, or explain what cannot be built. When the user already approved this exact plan in the request, continue.
+3. **Approval.** `ok`: write the plan in your reply (account, objective, budget, audience, placements, ad text and warnings, from `summary_for_user`) and ask for one yes. The user does not see tool results, so a reply that only says the plan is ready shows nothing. `needs_user`: ask only what `problems` lists. `blocked`: apply each `fix`, or explain what cannot be built. When the user already approved this exact plan with its budget in the request, show it and continue.
 4. **Creation.** Call `create_campaign`. Send the same structure with the `build_id` and `plan_hash` of the plan. Report the ids and that the campaign is PAUSED.
 
 ## Structure
@@ -59,3 +59,9 @@ Read these only when the one-call plan cannot express the request.
 - `references/several-images-or-videos.md`: When the user wants an ad with several images or videos — 'varias imágenes', carousel, dynamic creative / Advantage+, 'que Meta elija', several videos, image + video mixe
 - `references/buttons.md`: Before setting cta_type on facebook_ads.ad_create
 - `references/uploads.md`: When an ad needs an image or video
+
+## Checklist
+
+- **Before:** Collect objective, conversion location, event, country, audience, schedule, currency, budget level, Facebook Page, Instagram identity, creative, destination and tracking. Confirm special categories before targeting. Check that the selected identities, assets and event are available.
+- **During:** Present the full hierarchy, daily or lifetime budget and destination previews. After approval create the campaign paused, with its ad sets and ads inside it. Stop if paused creation cannot be guaranteed. Reuse returned IDs and check for partial creation before retrying.
+- **Answer:** Read back IDs, statuses, budgets and destination URLs. Report any missing objects. Require separate approval for activation.

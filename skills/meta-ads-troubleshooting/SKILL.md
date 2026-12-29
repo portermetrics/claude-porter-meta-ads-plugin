@@ -25,3 +25,9 @@ After a failed write, check what exists before repeating it, so nothing is dupli
 
 - `references/error-codes.md`: When a Meta write fails, map (code, error_subcode) to the cause and the fix
 - `references/not-supported.md`: When a brief asks for app-install campaigns, conversation-optimised WhatsApp/Messenger, excluding an interest or a behavior, spend_cap or Advantage+ Shopping
+
+## Checklist
+
+- **Before:** Collect the affected object ID, exact error text, timestamp and last successful action. Inspect account access, parent and child statuses, schedule, review state and budget. For reporting discrepancies check date range, time zone, attribution and event selection.
+- **During:** Identify the first failing condition. Distinguish missing permissions, unsupported fields and zero results. Check existing objects before suggesting a retry after a timeout. Never retry a creation blindly.
+- **Answer:** Return the error in plain English, evidence, the smallest corrective step and a check that proves recovery. Redact tokens, customer data and payment details.

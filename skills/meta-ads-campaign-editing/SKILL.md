@@ -28,3 +28,9 @@ description: Find and change existing Facebook and Instagram campaigns, ad sets 
 - `references/find-existing.md`: When the brief is about EXISTING Meta entities — find / list / audit my campaigns, update my campaign X, what ads do I have, why can't you see my campaigns — do not creat
 - `references/edit-and-delete.md`: When you need to change, pause, activate or delete an existing Meta campaign / ad set / ad / lead form
 - `references/budgets.md`: Before any Meta write with money
+
+## Checklist
+
+- **Before:** Resolve the exact account and object IDs. Read the current settings and determine whether budget is controlled by the campaign or ad set. Clarify ambiguous names or percentage changes.
+- **During:** Show current and proposed values, currency, timing and affected ads. Check parent status and available controls. For deletion explain the impact and ask explicitly. After approval recheck the original values and stop if they changed. Apply only the approved fields.
+- **Answer:** Read back each object and list requested versus actual settings, failed edits and unchanged items. Do not retry an uncertain write without checking its result.

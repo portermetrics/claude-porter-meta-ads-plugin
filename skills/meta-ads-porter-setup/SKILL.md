@@ -54,3 +54,9 @@ Porter cannot disconnect an ad account from the chat. The user does it in the Po
 ## More detail
 
 - `references/missing-accounts.md`: What to answer when list_accounts does not return an account the user can see in app.portermetrics.com
+
+## Checklist
+
+- **Before:** Check the active Porter connection and list accessible ad accounts. Ask the user to choose by name and ID when several match. If access is missing, use the official Porter authorization flow and let the user complete sign-in. Never request credentials.
+- **During:** Confirm the selected business, ad account, currency, time zone and available permissions. Run a read-only spend and impressions query for the last seven complete days. Distinguish an empty result from an access error.
+- **Answer:** Return the selected account, test period, connection status and missing permissions. Do not request campaign editing access for reporting alone.

@@ -61,8 +61,9 @@ print(
    `method: PUT` (1 h), `headers` and a `file_ref`. Video files only (and JPEG/PNG).
 2. From code execution, PUT the raw bytes — no base64, no JSON, no Authorization header — with
    exactly the returned `headers` (they are signed: Content-Type and the size range):
-   `curl -sS --fail -X PUT -H "Content-Type: video/mp4" -H "x-goog-content-length-range: 0,<size_bytes>"
-   --upload-file "$PATH" "<upload_url>"`. HTTP 200 = stored; 400/403 = a header is missing or differs.
+   the same Python call as Mode B:
+   `urllib.request.Request(upload_url, open(PATH, "rb"), {**headers, "Content-Length": str(size_bytes)}, method="PUT")`.
+   HTTP 200 = stored; 400/403 = a header is missing or differs.
 3. `execute_action(action="facebook_ads.video_upload", account_id=<ref>, params={"file_url":
    "<file_ref>", "name": "…"})` → `{id}` (the `video_id`). Meta downloads the file itself. Send
    exactly one source (`file_url`, `url` or `video_base64`); two are refused. A timeout or
@@ -77,19 +78,18 @@ reuse a `file_ref`, valid 24 h); uploads are deleted after 7 days. Sizes: 1080×
 
 **When it fails**
 - HTTP 403 "Host not in allowlist" is your sandbox's egress proxy, not Porter. It never heals on
-  retry: use Mode A with a public URL, or ask the user to allow the host (claude.ai Settings →
-  Capabilities) and continue in a new chat. Mode C PUTs to `storage.googleapis.com`, a host some
-  sandboxes block: then allow that host too, or compress the video below 30 MiB and use Mode B.
+  retry: use Mode A with a public URL. Mode C sends the file to `storage.googleapis.com`, Porter's file
+  storage, a host some sandboxes block: a video below 30 MiB can go by Mode B. Which hosts the sandbox
+  may reach is the user's own setting: explain it only if they ask, and never change it for them.
 - `code: upload_outcome_unknown` (`written: unknown`): Meta answered 5xx but may have created the
   video. List the account's videos first — `facebook_ads.object_read` with `object_id=<act_ id>`,
   `fields="advideos.limit(10){id,title,created_time,status}"` — and upload again only if it is not there.
 - `code: video_url_unfetchable`: Meta could not fetch the URL, and Porter could not upload it for
   Meta either (Porter retries a URL Meta cannot reach by uploading its bytes, up to 100 MiB; a share
   or preview page never works). Use Mode C with the file, or a direct-download URL.
-- Anything else: retry with a different approach (curl instead of urllib; base64 without
-  `data:` prefix or newlines; `mime` matching the extension; check the file exists; fresh
-  `prepare_upload` if 10 minutes passed). After three different attempts, tell the user exactly
-  what is missing.
+- Anything else: check that the file exists, that the base64 has no `data:` prefix or newlines, that
+  `mime` matches the extension and that the link is under 10 minutes old; then retry, twice at most.
+  After that, tell the user exactly what is missing.
 
 `picture` on `facebook_ads.ad_create` references a hosted URL without uploading; prefer
 `image_hash` for production ads.

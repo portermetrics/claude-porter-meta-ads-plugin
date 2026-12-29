@@ -1,8 +1,8 @@
 # Missing accounts
 
 Just connected and the account never appeared, with no role hint (e.g. an
-Instagram profile not linked to a Page)? Hand over the `connect_account` card:
-[[account-missing-after-connect]].
+Instagram profile not linked to a Page)? Hand over the `connect_account` card again and ask
+the user to pick the profile's own login.
 
 ### The `hint` field is the diagnosis — read it sentence by sentence
 
@@ -70,7 +70,7 @@ once before reporting anything as missing.
 
 ### No hint and zero rows
 
-Nothing is connected for that connector — [[porter-start-here]].
+Nothing is connected for that connector: offer `connect_account`.
 
 `query` never widens the set — it only ranks what the user can already see, and
 it **keeps near-misses on purpose**. Searching "Ferreyros" returns rows named
