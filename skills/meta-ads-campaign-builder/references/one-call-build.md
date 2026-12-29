@@ -10,7 +10,7 @@ fits it: a NEW campaign with its ad sets, ads and (for leads) an instant form.
 Meta skills or `list_actions` for schemas, and do not read pages, pixels, forms or cities yourself —
 the preview applies every verified Meta rule and does those reads in the same call.
 
-1. **Account.** `list_accounts()`; pass its `account_id` ref.
+1. **Account.** `list_accounts()`; send its `account_id` ref.
 2. **Preview.** `preview_campaign(account_id=..., campaign,
    defaults, lead_form?, conversion?, media, ads, ad_sets)` — the shape is in its `params_schema`. Write
    amounts as the user's number in the account currency (never ×100); one ad set per audience segment;
@@ -45,7 +45,7 @@ the preview applies every verified Meta rule and does those reads in the same ca
 
 - **Image at a public https URL** → `media.<key>.url`. The create uploads it: no `image_upload` of yours.
 - **Files attached to the chat** → all their `prepare_upload` calls in ONE turn (parallel), then ONE
-  code-execution run that POSTs every file in a loop (`references/uploads.md`); pass the
+  code-execution run that POSTs every file in a loop (`references/uploads.md`); send the
   hashes as `media.<key>.image_hash`. Never one file per turn.
 - **Videos** → `video_upload` one at a time (Meta writes are serial per ad account: parallel ones hit
   rate limits), then `media.<key>.video_id` plus a thumbnail.
