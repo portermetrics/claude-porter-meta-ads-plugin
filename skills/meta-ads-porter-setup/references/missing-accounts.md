@@ -72,9 +72,9 @@ once before reporting anything as missing.
 
 Nothing is connected for that connector: offer `connect_account`.
 
-`query` never widens the set — it only ranks what the user can already see, and
+`query` never widens the set — it drops weak matches from what the user can already see, but
 it **keeps near-misses on purpose**. Searching "Ferreyros" returns rows named
-"Saronic Ferries" or "Torre Rosetta" with no empty-result signal, so do NOT read
+"Saronic Ferries" or "Torre Rosetta", so do NOT read
 "it returned rows" as "I found it": check `name` row by row and say "no account
 by that name is visible to you" when none matches literally. Presenting the
 top-ranked near-miss as the account is the failure mode this ranking creates.
