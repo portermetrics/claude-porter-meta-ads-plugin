@@ -56,7 +56,7 @@ Read these only when the one-call plan cannot express the request.
 - `references/params-ad-set.md`: When you emit facebook_ads.adset_create
 - `references/params-ad.md`: When you emit facebook_ads.ad_create
 - `references/params-lead-form.md`: When you emit facebook_ads.leadform_create
-- `references/several-images-or-videos.md`: When the user wants an ad with several images or videos — 'varias imágenes', carousel, dynamic creative / Advantage+, 'que Meta elija', several videos, image + video mixe
+- `references/several-creatives.md`: When the user wants an ad with several images or videos — 'varias imágenes', carousel, dynamic creative / Advantage+, 'que Meta elija', several videos, image + video mixe
 - `references/buttons.md`: Before setting cta_type on facebook_ads.ad_create
 - `references/uploads.md`: When an ad needs an image or video
 

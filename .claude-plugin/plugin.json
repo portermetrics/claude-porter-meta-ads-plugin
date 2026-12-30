@@ -1,7 +1,7 @@
 {
   "name": "porter-meta-ads",
   "displayName": "Meta Ads by Porter Metrics",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "license": "LicenseRef-Proprietary",
   "description": "Compare Meta Ads performance across Facebook and Instagram. Review spend, purchases and ROAS by placement to decide where to investigate a budget change.",
   "author": {
