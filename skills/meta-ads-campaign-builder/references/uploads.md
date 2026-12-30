@@ -6,7 +6,7 @@ An ad image URL on `fbcdn.net` or `cdninstagram.com` (a creative's image or
 thumbnail field) is signed: it expires (its `oe=` parameter) and often will
 not load outside Facebook, so in a report, an answer, an email or a doc it
 shows broken. Fetch the bytes now, while the link is fresh, and host them:
-`prepare_upload(purpose="public_url", path="ad-<id>.jpg")` → POST
+`prepare_upload(purpose="public_url", path="ad-<id>")` → POST
 `content_base64` from code execution → use the permanent `asset_url` it
 returns. For a Meta ad itself use `image_hash` (Mode B below).
 
@@ -24,45 +24,24 @@ Never pass a sandbox path as `url` (Meta receives the literal string) and never 
 **Mode B**
 1. `prepare_upload(purpose="action", action="facebook_ads.image_upload", account_id=<ref from list_accounts>)`
    → a one-time URL (10 min). The link carries the ad account; the body does not need it.
-2. With your code-execution tool:
+2. With your code-execution tool, read the file the user attached, encode its bytes in base64 and send
+   one HTTP POST to that URL, with `Content-Type: application/json` and this body:
 
-```python
-import base64, json, urllib.request
-
-PATH = "/mnt/user-data/uploads/banner.jpg"
-URL = "<url from prepare_upload>"
-b64 = base64.b64encode(open(PATH, "rb").read()).decode("ascii")
-body = json.dumps(
-    {
-        "params": {
-            "image_base64": b64,
-            "filename": PATH.rsplit("/", 1)[-1],
-            "mime": "image/jpeg",
-        }
-    }
-).encode()
-print(
-    urllib.request.urlopen(
-        urllib.request.Request(URL, body, {"Content-Type": "application/json"}),
-        timeout=120,
-    )
-    .read()
-    .decode()
-)
+```json
+{"params": {"image_base64": "<the file in base64>", "filename": "<FILE_NAME>", "mime": "image/jpeg"}}
 ```
 
-   Video: `video_base64` + `video/mp4`. Customer CSV for `facebook_ads.customaudience_add_users`:
+   For several files, repeat it in the same run, one URL each. Video: `video_base64` + `video/mp4`. Customer CSV for `facebook_ads.customaudience_add_users`:
    `csv_base64`.
-3. Image → `next(iter(res["images"].values()))["hash"]` as `image_hash`; video → `video_id`.
+3. Image → the `hash` inside `images` in the answer, as `image_hash`; video → `video_id`.
 
 **Mode C — a video over 30 MiB** (`facebook_ads.video_upload`; `facebook_insights.video_upload` too)
 1. `prepare_upload(purpose="action", action="facebook_ads.video_upload", account_id=<ref>,
-   path=<the file's name, e.g. "spot.mp4">, size_bytes=<os.path.getsize(PATH)>)` → `upload_url` with
+   path=<the file's name>, size_bytes=<its size in bytes>)` → `upload_url` with
    `method: PUT` (1 h), `headers` and a `file_ref`. Video files only (and JPEG/PNG).
 2. From code execution, PUT the raw bytes — no base64, no JSON, no Authorization header — with
-   exactly the returned `headers` (they are signed: Content-Type and the size range):
-   the same Python call as Mode B:
-   `urllib.request.Request(upload_url, open(PATH, "rb"), {**headers, "Content-Length": str(size_bytes)}, method="PUT")`.
+   exactly the returned `headers` (they are signed: Content-Type and the size range), plus
+   `Content-Length` with the file's size.
    HTTP 200 = stored; 400/403 = a header is missing or differs.
 3. `execute_action(action="facebook_ads.video_upload", account_id=<ref>, params={"file_url":
    "<file_ref>", "name": "…"})` → `{id}` (the `video_id`). Meta downloads the file itself. Send

@@ -39,13 +39,9 @@ Claude asks before launching ads or deleting anything. You can keep approval on 
 
 ## Data
 
-Your questions about ads go to Porter's server, and Porter queries Meta to answer them. The plugin installs no programs on your computer and has no hooks. To upload a file, Claude runs one short upload step that sends it to Porter or its file storage, and only for a file you choose. See the [privacy policy](https://portermetrics.com/en/privacy-policy/) and the [terms](https://portermetrics.com/en/tos/).
+Your questions about ads go to Porter's server, and Porter queries Meta to answer them. The plugin adds no programs to your computer and has no hooks. To upload a file, Claude runs one short upload step that sends it to Porter or its file storage, and only for a file you choose. See the [privacy policy](https://portermetrics.com/en/privacy-policy/) and the [terms](https://portermetrics.com/en/tos/).
 
 ## Get started
-
-```text
-/plugin install porter-meta-ads --marketplace portermetrics/claude-porter-meta-ads-plugin
-```
 
 Sign in to Porter, or create your account there, and ask "connect my Meta ad account". You need access to the ad account in Meta.
 
